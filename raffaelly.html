@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Glow & Beauty - Seu Blog de Beleza</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <h1>Glow & Beauty</h1>
+            <p>Dicas, truques e tendências de maquiagem</p>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#">Início</a></li>
+                <li><a href="#">Skincare</a></li>
+                <li><a href="#">Tutorial</a></li>
+                <li><a href="#">Resenhas</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="filter-container">
+        <button class="filter-btn active" onclick="filterPosts('all')">Todos</button>
+        <button class="filter-btn" onclick="filterPosts('skincare')">Skincare</button>
+        <button class="filter-btn" onclick="filterPosts('maquiagem')">Maquiagem</button>
+    </section>
+
+    <main class="blog-container">
+
+        <article class="post skincare">
+            <img src="https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=600&q=80" alt="Cuidados com a Pele">
+            <div class="post-content">
+                <span class="tag">Skincare</span>
+                <h2>Guia Básico de Skincare para Iniciantes</h2>
+                <p>Descubra os passos essenciais para manter uma pele saudável, limpa e radiante todos os dias sem complicação.</p>
+                <div class="post-footer">
+                    <button class="like-btn" onclick="likePost(this)">❤️ <span class="like-count">0</span></button>
+                    <a href="#" class="read-more">Ler mais</a>
+                </div>
+            </div>
+        </article>
+
+        <article class="post maquiagem">
+            <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=600&q=80" alt="Pincéis de Maquiagem">
+            <div class="post-content">
+                <span class="tag">Maquiagem</span>
+                <h2>Como Fazer uma Pele Glow Natural</h2>
+                <p>Aprenda a técnica para conquistar uma maquiagem leve, iluminada e com acabamento profissional para o dia a dia.</p>
+                <div/* Reset básico de estilos */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #fff9f9;
+    color: #4a4a4a;
+}
+
+/* Cabeçalho */
+header {
+    background-color: #f7d6d0;
+    text-align: center;
+    padding: 2rem 1rem;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+header h1 {
+    font-size: 2.5rem;
+    color: #8b4a5a;
+    letter-spacing: 2px;
+}
+
+header p {
+    color: #6b5257;
+    margin-top: 0.5rem;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 1.5rem;
+}
+
+nav a {
+    text-decoration: none;
+    color: #8b4a5a;
+    font-weight: bold;
+    transition: color 0.3s;
+}
+
+nav a:hover {
+    color: #d17b8f;
+}
+
+/* Filtros */
+.filter-container {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin: 2rem 0 1rem;
+}
+
+.filter-btn {
+    background-color: #fff;
+    border: 2px solid #f7d6d0;
+    padding: 0.5rem 1.5rem;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: bold;
+    color: #8b4a5a;
+    transition: all 0.3s;
+}
+
+.filter-btn:hover, .filter-btn.active {
+    background-color: #f7d6d0;
+    color: #fff;
+}
+
+/* Posts */
+.blog-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 1rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.post {
+    background-color: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s ease;
+}
+
+.post:hover {
+    transform: translateY(-5px);
+}
+
+.post img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.post-content {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.tag {
+    align-self: flex-start;
+    background-color: #fbe3e8;
+    color: #8b4a5a;
+    font-size: 0.8rem;
+    padding: 0.2rem 0.6rem;
+    border-radius: 10px;
+    font-weight: bold;
+    margin-bottom: 0.8rem;
+}
+
+.post h2 {
+    font-size: 1.3rem;
+    color: #333;
+    margin-bottom: 0.5rem;
+}
+
+.post p {
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: #666;
+    margin-bottom: 1.5rem;
+}
+
+.post-footer {
+    margin-top: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.like-btn {
+    background: none;
+    border: 1px solid #f7d6d0;
+    padding: 0.3rem 0.8rem;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.like-btn:hover {
+    background-color: #ffe6e8;
+}
+
+.read-more {
+    text-decoration: none;
+    color: #d17b8f;
+    font-weight: bold;
+    font-size: 0.9rem;
+}
+
+/* Rodapé */
+footer {
+    text-align: center;
+    padding: 2rem;
+    background-color: #f7d6d0;
+    color: #8b4a5a;
+    margin-top: 3rem;
+}// Função para curtir um post
+function likePost(button) {
+    const likeCountElement = button.querySelector('.like-count');
+    let currentLikes = parseInt(likeCountElement.textContent);
+    
+    // Incrementa a contagem de curtidas
+    currentLikes++;
+    likeCountElement.textContent = currentLikes;
+
+    // Efeito visual simples no botão
+    button.style.transform = 'scale(1.2)';
+    setTimeout(() => {
+        button.style.transform = 'scale(1)';
+    }, 150);
+}
+
+// Função para filtrar os posts por categoria
+function filterPosts(category) {
+    const posts = document.querySelectorAll('.post');
+    const buttons = document.querySelectorAll('.filter-btn');
+
+    // Atualiza a classe ativa do botão
+    buttons.forEach(btn => btn.classList.remove('active'));
+    event.target.classList.add('active');
+
+    // Exibe ou oculta os posts
+    posts.forEach(post => {
+        if (category === 'all' || post.classList.contains(category)) {
+            post.style.display = 'flex';
+        } else {
+            post.style.display = 'none';
+        }
+    });
+}
